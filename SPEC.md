@@ -958,7 +958,7 @@ Receipt: promptkits reviews/2026-09-20-fund-build/memvet.md.
 
 Correctness fix to the existing rule under D-230; no new rule, flag,
 config key, or finding code; no version bump or tag before GoReleaser
-v2.19 (D-172). Incident 2026-09-29: `check --strict` on job-search raised
+v2.19 (D-172). Incident 2026-09-29: `check --strict` on a private working repo raised
 423 RED secrets/match "possible card number" (tree 6b073765c29e). A
 shape-only read (no value printed) found hyphenated 14-digit well API
 numbers, 17- and 18-digit record ids, and the fractional digits of
@@ -990,14 +990,14 @@ G2 CHECK `go test ./...` EXPECT ok, including TestSecretsCardNumberShape
    JSON, CSV, sentence-end -> finding).
 G3 CHECK `go vet ./...` clean; `gofmt -l .` empty.
 G4 CHECK fixture-broken 10 red 4 yellow exit 1; fixture-clean clean exit 0.
-G5 CHECK scratch binary `check --strict .` in job-search EXPECT zero
+G5 CHECK scratch binary `check --strict .` in that private repo EXPECT zero
    "possible card number" findings; installed binary on the same tree
    EXPECT 423 red (before/after).
 G6 CHECK scratch binary `check --strict ~/Documents/promptkits` EXPECT
    clean; `~/go/bin/memvet` not replaced by the build.
 Receipt: G1-G6 run locally 2026-09-29 (go build exit 0; go test ok; vet
 clean, gofmt empty; fixture-broken 10 red 4 yellow exit 1, fixture-clean
-clean exit 0; job-search scratch binary clean, 4 rules, 2703 files, tree
+clean exit 0; private-repo scratch binary clean, 4 rules, 2703 files, tree
 6b073765c29e, exit 0, installed binary 423 red on the same tree;
 promptkits clean, 8 rules, 788 files, exit 0; `~/go/bin/memvet` dated
 2026-09-20, not replaced).
